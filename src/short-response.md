@@ -15,12 +15,12 @@ For example, a `Song` and a `MediaItem` have an inheritance relationship because
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A `Car` and an `Engine` have a composition relationship because a car has one engine
+2. A `Dog` and an `Animal` have an inheritence relationship because a dog is a type of animal
+3. A `Classroom` and a `Student` have a composition relationship because a classroom holds more than one student
+4. A `Rectange` and a `Shape` have an inheritence relationship because a rectange is a type of shape
+5. A `Computer` and a `CPU` have a composition relationship because a computer uses one CPU
+6. A `Manager` and an `Employee` have an inheritence relationship because a manager is a type of employee
 
 ---
 
@@ -32,7 +32,7 @@ In your own words, explain what polymorphism means and why it is useful. Use the
 
 ### Response 2
 
-Your response...
+**Polymorphism** is when different classes have different results to same method call. It makes your code reuseable and easily adaptable to different situations. `MediaItem` is a **parent class** of `Song`, `Podcast`, and `AudioBook`. Each subclass **inherits** the `play()` method from `MediaItem` and **overrides** it, making it fit the purpose of each class. The `play()` method for `AudioBook` adds it's `author` and `narrator` properites, while `Song` adds it's artist.
 
 ---
 
@@ -46,6 +46,26 @@ b) Give an example of when you would want to use a static property or method ins
 
 ### Response 3
 
-a) Your response...
+a) An **instance property** is a property that belongs to **each individual instance** of the class. While a **static property** is a property that belongs to the **class** itself.
 
-b) Your response...
+b) 
+```js
+class User {
+  static userCount = 0
+  
+  constructor(name) {
+    this.name = name
+    User.userCount++
+  }
+  
+  static getTotalUsers() {
+    return User.userCount
+  }
+  
+  greet() { 
+    return `Hello, I'm ${this.name}`
+  }
+}
+```
+
+In this example I am using a **static** property (`userCount`) to keep track of all user instances. This property needs to be static because it is dealing with the **class as a whole**, not **each individual instance**. This the same for static and instance methods as well.
